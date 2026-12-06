@@ -1,24 +1,29 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Link, Route, Routes } from "react-router-dom";
+import ChamadoListar from "./pages/chamado/listar";
+import ChamadoCadastrar from "./pages/chamado/cadastrar";
+import ChamadoAlterar from "./pages/chamado/alterar";
+import ChamadoResolvidos from "./pages/chamado/resolvidos";
+import ChamadoNaoResolvidos from "./pages/chamado/naoresolvidos";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <nav style={{ display: "flex", gap: "16px" }}>
+        <Link to="/pages/chamado/listar">Listar</Link>
+        <Link to="/pages/chamado/cadastrar">Cadastrar</Link>
+        <Link to="/pages/chamado/alterar">Alterar</Link>
+        <Link to="/pages/chamado/naoresolvidos">Não Resolvidos</Link>
+        <Link to="/pages/chamado/resolvidos">Resolvidos</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<ChamadoListar />} />
+        <Route path="/pages/chamado/listar" element={<ChamadoListar />} />
+        <Route path="/pages/chamado/cadastrar" element={<ChamadoCadastrar />} />
+        <Route path="/pages/chamado/alterar" element={<ChamadoAlterar />} />
+        <Route path="/pages/chamado/naoresolvidos" element={<ChamadoNaoResolvidos />} />
+        <Route path="/pages/chamado/resolvidos" element={<ChamadoResolvidos />} />
+      </Routes>
     </div>
   );
 }
