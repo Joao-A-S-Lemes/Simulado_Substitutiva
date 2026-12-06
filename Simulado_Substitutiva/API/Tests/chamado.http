@@ -1,19 +1,20 @@
 ### Listar
-GET  http://localhost:5273/api/chamado/listar
+GET  http://localhost:5210/api/chamado/listar
 
 ### Cadastrar
-PUT  http://localhost:5273/api/chamado/cadastrar
+POST  http://localhost:5210/api/chamado/cadastrar
 Content-Type: application/json
+
 {
     "Descricao": "Trocar coolers"
 }
 
 ### Alterar
-PATCH http://localhost:5210/chamado/alterar/{id}
+PATCH http://localhost:5210/api/chamado/alterar/1
 
 ### Listar nao resolvidos
-GET  http://localhost:5273/api/chamado/naoresolvidos
+GET  http://localhost:5210/api/chamado/naoresolvidos
 
 ### Listar resolvidos
 
-GET http://localhost:5210/chamado/resolvidos
+GET http://localhost:5210/api/chamado/resolvidos

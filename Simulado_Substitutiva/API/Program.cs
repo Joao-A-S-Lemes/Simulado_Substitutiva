@@ -18,7 +18,7 @@ var app = builder.Build();
 app.MapGet("/", () => "Chamados");
 
 //ENDPOINTS DE TAREFA
-//GET: http://localhost:5273/api/chamado/listar
+//GET: http://localhost:5210/api/chamado/listar
 app.MapGet("/api/chamado/listar", ([FromServices] AppDataContext ctx) =>
 {
     if (ctx.Chamados.Any())
@@ -37,7 +37,7 @@ app.MapPost("/api/chamado/cadastrar", ([FromServices] AppDataContext ctx, [FromB
 });
 
 //PATCH: http://localhost:5210/chamado/alterar/{id}
-app.MapPatch("/api/chamado/alterar/{id}", ([FromServices] AppDataContext ctx, [FromRoute] string id) =>
+app.MapPatch("/api/chamado/alterar/{id}", ([FromServices] AppDataContext ctx, [FromRoute] int id) =>
 {
     //Implementar a alteração do status do chamado
     Chamado? chamado = ctx.Chamados.Find(id);
